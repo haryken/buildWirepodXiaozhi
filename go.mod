@@ -1,6 +1,8 @@
 module github.com/kercre123/WirePod
 
-go 1.18
+go 1.23.0
+
+toolchain go1.23.12
 
 require (
 	fyne.io/fyne/v2 v2.5.0
@@ -9,7 +11,7 @@ require (
 	github.com/fforchino/vector-go-sdk v0.0.0-20231108155304-62168f3595d6
 	github.com/getlantern/systray v1.2.2
 	github.com/go-ole/go-ole v1.3.0
-	github.com/haryken/wirepodxiaozhi/chipper v0.0.0
+	github.com/kercre123/wire-pod/chipper v0.0.0 // Required for imports, will be replaced by local
 	github.com/ncruces/zenity v0.10.10
 	github.com/soheilhy/cmux v0.1.5
 	github.com/wlynxg/anet v0.0.1
@@ -63,6 +65,7 @@ require (
 	github.com/golang/protobuf v1.5.3 // indirect
 	github.com/google/uuid v1.5.0 // indirect
 	github.com/gopherjs/gopherjs v1.17.2 // indirect
+	github.com/gorilla/websocket v1.5.3 // indirect
 	github.com/grd/ogg v0.0.0-20130623210630-0dae53159b70 // indirect
 	github.com/grpc-ecosystem/go-grpc-middleware v1.4.0 // indirect
 	github.com/grpc-ecosystem/grpc-gateway/v2 v2.18.1 // indirect
@@ -125,7 +128,7 @@ require (
 	golang.org/x/mobile v0.0.0-20231127183840-76ac6878050a // indirect
 	golang.org/x/mod v0.17.0 // indirect
 	golang.org/x/net v0.25.0 // indirect
-	golang.org/x/sync v0.7.0 // indirect
+	golang.org/x/sync v0.13.0 // indirect
 	golang.org/x/text v0.16.0 // indirect
 	golang.org/x/tools v0.21.1-0.20240508182429-e35e4ccd0d2d // indirect
 	google.golang.org/genproto v0.0.0-20231127180814-3a041ad873d4 // indirect
@@ -139,3 +142,18 @@ require (
 	gopkg.in/yaml.v2 v2.4.0 // indirect
 	gopkg.in/yaml.v3 v3.0.1 // indirect
 )
+
+// Option 1: Use LOCAL wirepodxiaozhi (for development/testing)
+// Uncomment these lines to use local code:
+// replace github.com/haryken/wirepodxiaozhi/chipper => ../wirepodxiaozhi/chipper
+// replace github.com/kercre123/wire-pod/chipper => ../wirepodxiaozhi/chipper
+
+// Option 2: Use from GitHub (requires repo to have tags/releases)
+// Uncomment and modify version if you want to use from GitHub:
+// replace github.com/haryken/wirepodxiaozhi/chipper => github.com/haryken/wirepodxiaozhi/chipper v0.0.0
+// replace github.com/kercre123/wire-pod/chipper => github.com/haryken/wirepodxiaozhi/chipper v0.0.0
+
+// Currently using LOCAL for development
+// Only replace github.com/kercre123/wire-pod/chipper to local directory
+// Note: Files importing from github.com/haryken/wirepodxiaozhi/chipper need to be updated to use github.com/kercre123/wire-pod/chipper
+replace github.com/kercre123/wire-pod/chipper => ../wirepodxiaozhi/chipper
